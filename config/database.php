@@ -9,7 +9,7 @@ class Database
     private $host = 'localhost';
     private $db_name = 'monitoring_cctv';
     private $username = 'root';   // Ganti sesuai konfigurasi MySQL Anda
-    private $password = '';       // Ganti sesuai konfigurasi MySQL Anda
+    private $password = 'password123';       // Ganti sesuai konfigurasi MySQL Anda
     public $conn;
 
     public function getConnection()
