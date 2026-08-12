@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#1c2431"/>
+  <g opacity="0.5" stroke="#3a4a63" stroke-width="1">
+    <line x1="0" y1="90" x2="640" y2="90"/>
+    <line x1="0" y1="180" x2="640" y2="180"/>
+    <line x1="0" y1="270" x2="640" y2="270"/>
+    <line x1="160" y1="0" x2="160" y2="360"/>
+    <line x1="320" y1="0" x2="320" y2="360"/>
+    <line x1="480" y1="0" x2="480" y2="360"/>
+  </g>
+  <circle cx="320" cy="150" r="46" fill="#2c374a"/>
+  <path d="M300 135 h40 l14 -12 h-68 z" fill="#4b5b74"/>
+  <rect x="285" y="135" width="70" height="45" rx="8" fill="#4b5b74"/>
+  <circle cx="320" cy="157" r="18" fill="#1c2431"/>
+  <circle cx="320" cy="157" r="10" fill="#7f92ad"/>
+  <text x="320" y="250" font-family="Arial, sans-serif" font-size="20" fill="#8593a8" text-anchor="middle">Live Preview (Demo)</text>
+  <circle cx="590" cy="30" r="6" fill="#ff4d4f"/>
+  <text x="605" y="35" font-family="Arial, sans-serif" font-size="16" fill="#ff4d4f">REC</text>
+</svg>

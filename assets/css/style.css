@@ -1,0 +1,234 @@
+/* ============================================================
+   Monitoring CCTV Pegadaian Kanwil 2 Pekanbaru
+   Stylesheet Utama
+   ============================================================ */
+
+:root {
+    --pg-green: #0a8a3f;
+    --pg-green-dark: #076b31;
+    --pg-orange: #f7941d;
+    --sidebar-width: 250px;
+    --topbar-height: 64px;
+
+    --bg-body: #f4f6f9;
+    --bg-card: #ffffff;
+    --bg-sidebar: #ffffff;
+    --text-main: #1f2937;
+    --text-secondary: #6b7280;
+    --border-color: #e5e7eb;
+    --bg-hover: #f0f4f8;
+}
+
+[data-bs-theme="dark"] {
+    --bg-body: #10151d;
+    --bg-card: #1a212c;
+    --bg-sidebar: #151b24;
+    --text-main: #e6e9ee;
+    --text-secondary: #9aa5b1;
+    --border-color: #2a3341;
+    --bg-hover: #232c39;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    margin: 0;
+    transition: background-color .25s ease, color .25s ease;
+}
+
+.app-wrapper { min-height: 100vh; }
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    position: fixed;
+    top: 0; bottom: 0; left: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 1030;
+    transition: transform .25s ease, background-color .25s ease;
+}
+
+.sidebar-brand { border-bottom: 1px solid var(--border-color); }
+.sidebar-logo { width: 42px; height: 42px; flex-shrink: 0; }
+.brand-text { color: var(--text-main); font-size: .82rem; }
+
+.sidebar-nav { flex-grow: 1; padding: .75rem; overflow-y: auto; }
+.sidebar-nav .nav-link {
+    display: flex; align-items: center; gap: .75rem;
+    padding: .65rem .9rem; border-radius: .6rem;
+    color: var(--text-secondary); font-weight: 500; font-size: .92rem;
+    margin-bottom: .2rem;
+    transition: all .15s ease;
+}
+.sidebar-nav .nav-link i { font-size: 1.1rem; width: 20px; text-align: center; }
+.sidebar-nav .nav-link:hover { background-color: var(--bg-hover); color: var(--text-main); }
+.sidebar-nav .nav-link.active {
+    background: linear-gradient(90deg, var(--pg-green), var(--pg-green-dark));
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(10,138,63,.25);
+}
+.sidebar-footer { border-top: 1px solid var(--border-color); }
+.sidebar-backdrop { display: none; }
+
+/* ---------- Content Area ---------- */
+.app-content { margin-left: var(--sidebar-width); min-height: 100vh; }
+
+.topbar {
+    height: var(--topbar-height);
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky; top: 0; z-index: 1020;
+}
+.topbar-title { color: var(--text-main); font-weight: 600; }
+.profile-brand-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .25rem .4rem;
+    border: 0;
+    border-radius: .6rem;
+    background: transparent;
+    transition: background-color .15s ease;
+}
+.profile-brand-btn:hover,
+.profile-brand-btn:focus-visible { background-color: var(--bg-hover); outline: none; }
+.topbar-logo { width: 150px; height: 48px; object-fit: contain; }
+
+.btn-icon {
+    background: transparent; border: none; color: var(--text-secondary);
+    width: 40px; height: 40px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1.15rem; transition: all .15s ease;
+}
+.btn-icon:hover { background-color: var(--bg-hover); color: var(--text-main); }
+
+.dropdown-toggle-no-caret::after { display: none; }
+
+.avatar-circle {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--pg-green), var(--pg-orange));
+    color: #fff; display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 600;
+}
+
+/* ---------- Cards ---------- */
+.card, .stat-card, .cam-card, .auth-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: .9rem;
+}
+.card { color: var(--text-main); }
+
+.stat-card {
+    padding: 1.25rem; display: flex; align-items: center; gap: 1rem;
+    height: 100%;
+}
+.stat-icon {
+    width: 54px; height: 54px; border-radius: .8rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; color: #fff; flex-shrink: 0;
+}
+.stat-value { font-size: 1.6rem; font-weight: 700; line-height: 1; }
+.stat-label { color: var(--text-secondary); font-size: .85rem; }
+
+/* ---------- Camera Grid ---------- */
+.cam-card { overflow: hidden; }
+.cam-thumb { position: relative; background: #000; aspect-ratio: 16/9; overflow: hidden; }
+.cam-thumb img, .cam-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cam-thumb .cam-status-dot {
+    position: absolute; top: 10px; left: 10px; padding: .25rem .6rem;
+    border-radius: 999px; font-size: .72rem; font-weight: 600;
+    display: flex; align-items: center; gap: .35rem; backdrop-filter: blur(4px);
+}
+.cam-card-body { padding: .85rem 1rem; }
+.cam-card-title { font-weight: 600; font-size: .95rem; margin-bottom: .1rem; }
+.cam-card-loc { color: var(--text-secondary); font-size: .8rem; }
+
+/* ---------- Auth Page ---------- */
+.auth-wrapper {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #06351d, var(--pg-green-dark) 50%, #0a8a3f);
+    padding: 1.5rem;
+}
+.auth-layout { width: min(100%, 1040px); display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: clamp(2rem, 7vw, 7rem); }
+.auth-intro { color: #fff; }
+.auth-eyebrow { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .12em; }
+.auth-intro h1 { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.15; font-weight: 700; margin: .9rem 0 1rem; max-width: 620px; }
+.auth-intro p { color: rgba(255,255,255,.78); font-size: 1rem; max-width: 500px; margin: 0; }
+.auth-card { width: 100%; padding: 2.25rem 2rem; box-shadow: 0 20px 45px rgba(0,0,0,.25); }
+
+/* ---------- Utility ---------- */
+.text-pg-green { color: var(--pg-green) !important; }
+.bg-pg-green { background-color: var(--pg-green) !important; }
+.btn-pg-green { background-color: var(--pg-green); border-color: var(--pg-green); color: #fff; }
+.btn-pg-green:hover { background-color: var(--pg-green-dark); border-color: var(--pg-green-dark); color: #fff; }
+
+.table { color: var(--text-main); }
+.table > :not(caption) > * > * { background-color: transparent; color: var(--text-main); border-color: var(--border-color); }
+
+.form-control, .form-select {
+    background-color: var(--bg-card); color: var(--text-main); border-color: var(--border-color);
+}
+.form-control:focus, .form-select:focus {
+    background-color: var(--bg-card); color: var(--text-main);
+    border-color: var(--pg-green); box-shadow: 0 0 0 .2rem rgba(10,138,63,.15);
+}
+
+.modal-content { background-color: var(--bg-card); color: var(--text-main); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767.98px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.show { transform: translateX(0); box-shadow: 0 0 30px rgba(0,0,0,.25); }
+    .app-content { margin-left: 0; }
+    .sidebar-backdrop.show {
+        display: block; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 1025;
+    }
+    .auth-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .auth-intro h1 { font-size: 2rem; }
+}
+
+/* ---------- Playback: Linimasa 24 Jam ---------- */
+.day-timeline {
+    position: relative;
+    height: 44px;
+    background: var(--bg-card, #f1f3f5);
+    border: 1px solid var(--border-color, #dee2e6);
+    border-radius: 6px;
+    margin-top: 8px;
+    cursor: pointer;
+    overflow: hidden;
+}
+.day-timeline-tick {
+    position: absolute;
+    top: 2px;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: var(--text-secondary, #6c757d);
+    pointer-events: none;
+}
+.day-timeline-tick::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 12px;
+    width: 1px;
+    height: 32px;
+    background: var(--border-color, #dee2e6);
+}
+.day-timeline-seg {
+    position: absolute;
+    bottom: 4px;
+    height: 16px;
+    background: var(--pg-green, #0a8a3f);
+    border-radius: 3px;
+    opacity: .85;
+    transition: opacity .15s;
+}
+.day-timeline-seg:hover { opacity: 1; }
